@@ -54,7 +54,7 @@
       position: relative;
     }
 
-    /* ==================== INTERACTIVE FLOATING VEGGIE PHYSICS CANVAS ==================== */
+    /* ==================== INTERACTIVE FRUIT NINJA SLICE CANVAS ==================== */
     #floating-veggie-canvas {
       position: fixed;
       top: 0;
@@ -62,7 +62,8 @@
       width: 100vw;
       height: 100vh;
       z-index: 1;
-      pointer-events: auto; /* Makadakop og mouse drag & throw */
+      pointer-events: auto;
+      touch-action: none;
     }
 
     .agri-grid-overlay {
@@ -81,11 +82,11 @@
       z-index: 0;
     }
 
-    /* Ensures website text, buttons, and cards stay sharp and accessible */
+    /* Content wrapper to allow click-through to background canvas where empty */
     .content-wrapper {
       position: relative;
       z-index: 10;
-      pointer-events: none; /* Allows clicks on background veggies */
+      pointer-events: none;
     }
     
     /* Re-enable pointer events for interactive UI elements */
@@ -97,6 +98,8 @@
     select,
     textarea,
     iframe,
+    video,
+    .video-card-container,
     .prototype-card,
     #hero-carousel-container,
     #threejs-phone-container {
@@ -208,7 +211,7 @@
 </head>
 <body class="antialiased selection:bg-brand-200 selection:text-brand-900">
 
-  <!-- Interactive Throw-and-Drag Floating Vegetables & Fruits Canvas -->
+  <!-- Interactive Fruit Ninja Slicing Canvas (Left-Click Triggered) -->
   <canvas id="floating-veggie-canvas"></canvas>
   <div class="agri-grid-overlay"></div>
 
@@ -228,6 +231,7 @@
         <!-- Glowing Navigation Menu -->
         <nav id="main-nav" class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-white/70 border border-brand-900/10 backdrop-blur-md shadow-sm">
           <a href="#home" class="nav-glow-item text-xs font-semibold text-gray-700 active-glow">Home</a>
+          <a href="#video-section" class="nav-glow-item text-xs font-medium text-gray-700">Video</a>
           <a href="#prototype" class="nav-glow-item text-xs font-medium text-gray-700">Our Prototype</a>
           <a href="#about" class="nav-glow-item text-xs font-medium text-gray-700">About Us</a>
           <a href="#contact" class="nav-glow-item text-xs font-medium text-gray-700">Contact Us</a>
@@ -264,13 +268,13 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#prototype" class="px-7 py-3.5 rounded-full bg-brand-900 hover:bg-brand-800 text-white font-semibold text-base transition-all shadow-md shadow-brand-900/20 hover:shadow-[0_0_22px_rgba(20,83,45,0.35)] active:scale-95 flex items-center gap-2">
-              <span class="material-symbols-outlined">explore</span>
-              <span>Explore Prototype</span>
+            <a href="#video-section" class="px-7 py-3.5 rounded-full bg-brand-900 hover:bg-brand-800 text-white font-semibold text-base transition-all shadow-md shadow-brand-900/20 hover:shadow-[0_0_22px_rgba(20,83,45,0.35)] active:scale-95 flex items-center gap-2">
+              <span class="material-symbols-outlined">play_circle</span>
+              <span>Watch Promo Video</span>
             </a>
-            <a href="#about" class="px-7 py-3.5 rounded-full bg-white hover:bg-gray-50 text-brand-900 font-semibold text-base border border-gray-200 transition-all shadow-sm hover:shadow-[0_0_15px_rgba(59,170,92,0.15)] active:scale-95 flex items-center gap-2">
-              <span>Learn More About Us</span>
-              <span class="material-symbols-outlined">arrow_downward</span>
+            <a href="#prototype" class="px-7 py-3.5 rounded-full bg-white hover:bg-gray-50 text-brand-900 font-semibold text-base border border-gray-200 transition-all shadow-sm hover:shadow-[0_0_15px_rgba(59,170,92,0.15)] active:scale-95 flex items-center gap-2">
+              <span>Explore Prototype</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
             </a>
           </div>
 
@@ -384,6 +388,77 @@
             Ensuring safe, consumable, and imperfect produce is systematically salvaged every market morning and late afternoon cycle.
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMOTIONAL VIDEO SECTION ==================== -->
+    <section id="video-section" class="py-24 bg-white/80 backdrop-blur-md border-y border-brand-900/10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-100 border border-brand-300 text-xs font-bold text-brand-800 uppercase tracking-wider mb-3 shadow-[0_0_10px_rgba(59,170,92,0.1)]">
+            <span class="material-symbols-outlined text-sm">smart_display</span>
+            Official Video Showcase
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black text-brand-900 tracking-tight">Watch PreServa in Action</h2>
+          <p class="text-gray-600 mt-3 text-base">
+            Discover how our digital platform empowers market vendors, connects household and business buyers, and prevents agricultural produce waste across Panabo City.
+          </p>
+        </div>
+
+        <!-- Video Player Card Container -->
+        <div class="video-card-container max-w-5xl mx-auto bg-white rounded-3xl p-4 sm:p-6 lg:p-8 border border-gray-200 shadow-xl hover:shadow-[0_0_35px_rgba(59,170,92,0.2)] transition-shadow duration-500 reveal">
+          
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/95 shadow-inner border border-gray-300 group">
+            <video 
+              id="preserva-promo-video"
+              class="w-full h-full object-cover"
+              controls 
+              preload="metadata"
+              playsinline
+              poster="pic1.png"
+            >
+              <source src="Promotional Video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <!-- Video Badges & Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-100">
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">hd</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand-900">HD Walkthrough</h4>
+                <p class="text-[11px] text-gray-500">Official Startup Pitch</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">store</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand-900">Real Market Stalls</h4>
+                <p class="text-[11px] text-gray-500">Field Testing & Validation</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+              <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">volunteer_activism</span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-brand-900">Social Impact</h4>
+                <p class="text-[11px] text-gray-500">Zero Waste Ecosystem</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
@@ -790,6 +865,16 @@
           <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
             © 2026 PreServa. Connecting vendors, buyers, and communities for zero food waste.
           </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-gray-600">
+          <a href="#home" class="hover:text-brand-900 transition-colors py-1 px-2 rounded-full hover:bg-brand-50">Home</a>
+          <a href="#video-section" class="hover:text-brand-900 transition-colors py-1 px-2 rounded-full hover:bg-brand-50">Video</a>
+          <a href="#prototype" class="hover:text-brand-900 transition-colors py-1 px-2 rounded-full hover:bg-brand-50">Our Prototype</a>
+          <a href="#about" class="hover:text-brand-900 transition-colors py-1 px-2 rounded-full hover:bg-brand-50">About Us</a>
+          <a href="#contact" class="hover:text-brand-900 transition-colors py-1 px-2 rounded-full hover:bg-brand-50">Contact Us</a>
+        </nav>
+
       </div>
     </footer>
 
@@ -815,8 +900,8 @@
 
   <!-- ==================== JAVASCRIPTS ==================== -->
   <script>
-    // ==================== 0. INTERACTIVE DRAGGABLE & THROWABLE VEGGIE PHYSICS ====================
-    (function initDraggableVeggiePhysics() {
+    // ==================== 0. INTERACTIVE FRUIT NINJA SLICING (HOLD LEFT-CLICK ONLY) ====================
+    (function initFruitNinjaHoldToSlice() {
       const canvas = document.getElementById('floating-veggie-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -829,65 +914,86 @@
       resize();
       window.addEventListener('resize', resize);
 
-      // Diverse local agricultural produce SVG icons rendered into fast offscreen images
-      const veggieSVGs = [
-        // Tomato 🍅
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="56" r="36" fill="#e53935"/><circle cx="42" cy="46" r="10" fill="#ef5350" opacity="0.6"/><path d="M50 20 C48 10 52 8 50 4" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 20 Q35 12 28 22 Q40 24 48 24 Q50 12 50 20 Q52 12 60 22 Q58 24 52 24 Q65 15 72 22 Q60 24 50 20 Z" fill="#43a047"/></svg>`,
-        // Eggplant 🍆
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 35 C20 55 35 88 55 85 C75 82 85 60 70 40 C60 25 45 20 38 28 Z" fill="#5e35b1"/><path d="M38 28 C45 20 50 22 55 15 C58 10 52 8 50 4" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M38 28 Q44 32 46 22 Q52 30 58 24 Q54 34 62 34 Q50 36 38 28 Z" fill="#43a047"/></svg>`,
-        // Mango 🥭
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M32 30 C15 50 25 80 50 85 C75 90 85 70 82 50 C80 30 65 18 45 22 C38 24 35 28 32 30 Z" fill="#fbc02d"/><path d="M32 30 C24 45 28 70 48 76" stroke="#f57f17" stroke-width="3" fill="none" opacity="0.4"/><path d="M45 22 C44 14 48 10 46 4" stroke="#5d4037" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M46 16 Q60 12 64 20 Q54 22 46 16 Z" fill="#388e3c"/></svg>`,
-        // Carrot 🥕
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M45 25 L65 30 L55 88 Z" fill="#f4511e"/><ellipse cx="55" cy="28" rx="11" ry="5" fill="#e64a19"/><path d="M55 25 Q62 10 70 8 Q62 16 57 24 Q55 8 50 5 Q52 14 55 25 Q45 10 38 8 Q46 16 53 24 Z" fill="#43a047"/><line x1="48" y1="45" x2="58" y2="46" stroke="#d84315" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="60" x2="58" y2="61" stroke="#d84315" stroke-width="2" stroke-linecap="round"/></svg>`,
-        // Fresh Leaf / Sprout 🌿
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M25 75 Q40 40 75 25 Q70 65 35 75 Z" fill="#43a047"/><path d="M25 75 Q48 52 75 25" stroke="#2e7d32" stroke-width="3" fill="none"/><path d="M42 58 Q32 50 34 44" stroke="#2e7d32" stroke-width="2" fill="none"/><path d="M54 46 Q46 38 48 32" stroke="#2e7d32" stroke-width="2" fill="none"/></svg>`,
-        // Ampalaya / Bittergourd 🥒
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M28 35 C20 52 30 75 48 85 C65 75 75 52 68 35 C60 22 36 22 28 35 Z" fill="#2e7d32"/><ellipse cx="48" cy="45" rx="6" ry="12" fill="#388e3c" opacity="0.6"/><ellipse cx="36" cy="55" rx="4" ry="8" fill="#388e3c" opacity="0.6"/><ellipse cx="60" cy="55" rx="4" ry="8" fill="#388e3c" opacity="0.6"/><path d="M48 24 C48 15 52 10 50 4" stroke="#1b5e20" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`
+      // Produce definitions with themed juice colors
+      const produceTypes = [
+        {
+          name: 'Tomato',
+          juiceColor: '#e53935',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="56" r="36" fill="#e53935"/><circle cx="42" cy="46" r="10" fill="#ef5350" opacity="0.6"/><path d="M50 20 C48 10 52 8 50 4" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 20 Q35 12 28 22 Q40 24 48 24 Q50 12 50 20 Q52 12 60 22 Q58 24 52 24 Q65 15 72 22 Q60 24 50 20 Z" fill="#43a047"/></svg>`
+        },
+        {
+          name: 'Eggplant',
+          juiceColor: '#7e57c2',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 35 C20 55 35 88 55 85 C75 82 85 60 70 40 C60 25 45 20 38 28 Z" fill="#5e35b1"/><path d="M38 28 C45 20 50 22 55 15 C58 10 52 8 50 4" stroke="#2e7d32" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M38 28 Q44 32 46 22 Q52 30 58 24 Q54 34 62 34 Q50 36 38 28 Z" fill="#43a047"/></svg>`
+        },
+        {
+          name: 'Mango',
+          juiceColor: '#fbc02d',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M32 30 C15 50 25 80 50 85 C75 90 85 70 82 50 C80 30 65 18 45 22 C38 24 35 28 32 30 Z" fill="#fbc02d"/><path d="M32 30 C24 45 28 70 48 76" stroke="#f57f17" stroke-width="3" fill="none" opacity="0.4"/><path d="M45 22 C44 14 48 10 46 4" stroke="#5d4037" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M46 16 Q60 12 64 20 Q54 22 46 16 Z" fill="#388e3c"/></svg>`
+        },
+        {
+          name: 'Carrot',
+          juiceColor: '#f4511e',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M45 25 L65 30 L55 88 Z" fill="#f4511e"/><ellipse cx="55" cy="28" rx="11" ry="5" fill="#e64a19"/><path d="M55 25 Q62 10 70 8 Q62 16 57 24 Q55 8 50 5 Q52 14 55 25 Q45 10 38 8 Q46 16 53 24 Z" fill="#43a047"/><line x1="48" y1="45" x2="58" y2="46" stroke="#d84315" stroke-width="2" stroke-linecap="round"/><line x1="50" y1="60" x2="58" y2="61" stroke="#d84315" stroke-width="2" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: 'Sprout',
+          juiceColor: '#43a047',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M25 75 Q40 40 75 25 Q70 65 35 75 Z" fill="#43a047"/><path d="M25 75 Q48 52 75 25" stroke="#2e7d32" stroke-width="3" fill="none"/><path d="M42 58 Q32 50 34 44" stroke="#2e7d32" stroke-width="2" fill="none"/><path d="M54 46 Q46 38 48 32" stroke="#2e7d32" stroke-width="2" fill="none"/></svg>`
+        },
+        {
+          name: 'Ampalaya',
+          juiceColor: '#2e7d32',
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M28 35 C20 52 30 75 48 85 C65 75 75 52 68 35 C60 22 36 22 28 35 Z" fill="#2e7d32"/><ellipse cx="48" cy="45" rx="6" ry="12" fill="#388e3c" opacity="0.6"/><ellipse cx="36" cy="55" rx="4" ry="8" fill="#388e3c" opacity="0.6"/><ellipse cx="60" cy="55" rx="4" ry="8" fill="#388e3c" opacity="0.6"/><path d="M48 24 C48 15 52 10 50 4" stroke="#1b5e20" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`
+        }
       ];
 
       const loadedImages = [];
-      let loadedCount = 0;
-      veggieSVGs.forEach(svgStr => {
+      produceTypes.forEach(p => {
         const img = new Image();
-        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgStr);
-        img.onload = () => {
-          loadedCount++;
-        };
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(p.svg);
         loadedImages.push(img);
       });
 
-      // Physics Items List
-      const veggies = [];
-      const count = Math.max(12, Math.floor(window.innerWidth / 120));
+      // Collections
+      let veggies = [];
+      let slicedHalves = [];
+      let juiceParticles = [];
+      let slashTrail = [];
 
-      for (let i = 0; i < count; i++) {
-        veggies.push({
-          x: Math.random() * (window.innerWidth - 100) + 50,
-          y: Math.random() * (window.innerHeight - 100) + 50,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9,
-          baseVy: (Math.random() - 0.5) * 0.4,
-          baseVx: (Math.random() - 0.5) * 0.4,
-          size: Math.random() * 26 + 48, // 48px to 74px
+      function createProduce(x, y, fromEdge = false) {
+        const typeIdx = Math.floor(Math.random() * produceTypes.length);
+        const posX = x !== undefined ? x : Math.random() * (w - 120) + 60;
+        const posY = y !== undefined ? y : (fromEdge ? h + 50 : Math.random() * (h - 120) + 60);
+
+        return {
+          id: Math.random().toString(36).substr(2, 9),
+          x: posX,
+          y: posY,
+          vx: fromEdge ? (Math.random() - 0.5) * 3 : (Math.random() - 0.5) * 0.9,
+          vy: fromEdge ? -(Math.random() * 4 + 4) : (Math.random() - 0.5) * 0.9,
+          baseVy: (Math.random() - 0.5) * 0.35,
+          baseVx: (Math.random() - 0.5) * 0.35,
+          size: Math.random() * 26 + 48,
           rotation: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.02,
-          opacity: Math.random() * 0.35 + 0.5, // 0.5 to 0.85 opacity for depth
+          opacity: Math.random() * 0.3 + 0.6,
           floatAngle: Math.random() * Math.PI * 2,
           floatSpeed: Math.random() * 0.02 + 0.01,
-          type: i % veggieSVGs.length,
-          isDragging: false
-        });
+          type: typeIdx,
+          juiceColor: produceTypes[typeIdx].juiceColor,
+          isSliced: false
+        };
       }
 
-      // Dragging & Throwing State Variables
-      let draggedItem = null;
-      let dragOffsetX = 0;
-      let dragOffsetY = 0;
-      let lastPointerX = 0;
-      let lastPointerY = 0;
-      let pointerVelocityX = 0;
-      let pointerVelocityY = 0;
-      let lastTime = performance.now();
+      const initialCount = Math.max(12, Math.floor(window.innerWidth / 120));
+      for (let i = 0; i < initialCount; i++) {
+        veggies.push(createProduce());
+      }
+
+      // HOLD LEFT-CLICK STATE
+      let isLeftClickHeld = false;
+      let prevPointer = { x: 0, y: 0 };
 
       function getPointerPos(e) {
         if (e.touches && e.touches.length > 0) {
@@ -896,143 +1002,269 @@
         return { x: e.clientX, y: e.clientY };
       }
 
-      function onDown(e) {
-        const pos = getPointerPos(e);
-        lastPointerX = pos.x;
-        lastPointerY = pos.y;
-        lastTime = performance.now();
-        pointerVelocityX = 0;
-        pointerVelocityY = 0;
+      // Line vs Circle intersection check
+      function lineIntersectsCircle(p1, p2, c, r) {
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.sqrt(dx * dx + dy * dy);
+        if (len === 0) return false;
 
-        // Check if pointer hit any vegetable (prioritize topmost/larger items)
-        for (let i = veggies.length - 1; i >= 0; i--) {
-          const v = veggies[i];
-          const radius = v.size / 2;
-          const dx = pos.x - v.x;
-          const dy = pos.y - v.y;
-          if (dx * dx + dy * dy <= radius * radius * 1.3) {
-            draggedItem = v;
-            v.isDragging = true;
-            dragOffsetX = dx;
-            dragOffsetY = dy;
-            v.vx = 0;
-            v.vy = 0;
-            canvas.style.cursor = 'grabbing';
-            break;
-          }
+        const u = ((c.x - p1.x) * dx + (c.y - p1.y) * dy) / (len * len);
+        const clampedU = Math.max(0, Math.min(1, u));
+        const nearestX = p1.x + clampedU * dx;
+        const nearestY = p1.y + clampedU * dy;
+
+        const distX = c.x - nearestX;
+        const distY = c.y - nearestY;
+        return (distX * distX + distY * distY) <= (r * r);
+      }
+
+      // Slices a fruit into two halves with juice splash
+      function sliceFruit(v, p1, p2) {
+        if (v.isSliced) return;
+        v.isSliced = true;
+
+        const sliceAngle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const normalAngle = sliceAngle + Math.PI / 2;
+        const splitForce = Math.random() * 4 + 4;
+
+        // Create Left and Right Halves
+        for (let side = -1; side <= 1; side += 2) {
+          slicedHalves.push({
+            x: v.x + Math.cos(normalAngle) * (v.size * 0.15) * side,
+            y: v.y + Math.sin(normalAngle) * (v.size * 0.15) * side,
+            vx: v.vx * 0.5 + Math.cos(normalAngle) * splitForce * side,
+            vy: v.vy * 0.5 + Math.sin(normalAngle) * splitForce * side - 2.5,
+            size: v.size,
+            rotation: v.rotation,
+            vRot: (Math.random() * 0.16 + 0.08) * side,
+            side: side,
+            sliceAngle: sliceAngle,
+            type: v.type,
+            opacity: 1,
+            gravity: 0.2,
+            life: 1.0
+          });
+        }
+
+        // Spawn Juice Splash Droplets
+        const splashCount = Math.floor(Math.random() * 12 + 14);
+        for (let j = 0; j < splashCount; j++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 2;
+          juiceParticles.push({
+            x: v.x,
+            y: v.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            radius: Math.random() * 3.5 + 2,
+            color: v.juiceColor,
+            alpha: 1.0,
+            decay: Math.random() * 0.03 + 0.02
+          });
+        }
+
+        // Respawn fresh produce after 2s
+        veggies = veggies.filter(item => item.id !== v.id);
+        setTimeout(() => {
+          veggies.push(createProduce(undefined, undefined, true));
+        }, 2200);
+      }
+
+      // Pointer Event Handlers
+      function onMouseDown(e) {
+        if (e.button === 0) {
+          isLeftClickHeld = true;
+          const pos = getPointerPos(e);
+          prevPointer = { x: pos.x, y: pos.y };
+          slashTrail.push({ x: pos.x, y: pos.y, time: performance.now() });
         }
       }
 
-      function onMove(e) {
+      function onTouchStart(e) {
+        isLeftClickHeld = true;
+        const pos = getPointerPos(e);
+        prevPointer = { x: pos.x, y: pos.y };
+        slashTrail.push({ x: pos.x, y: pos.y, time: performance.now() });
+      }
+
+      function onPointerMove(e) {
+        if (!isLeftClickHeld) return;
+
         const pos = getPointerPos(e);
         const now = performance.now();
-        const dt = Math.max(1, now - lastTime);
 
-        // Calculate fling throw velocity
-        pointerVelocityX = (pos.x - lastPointerX) / dt * 18;
-        pointerVelocityY = (pos.y - lastPointerY) / dt * 18;
+        slashTrail.push({ x: pos.x, y: pos.y, time: now });
 
-        lastPointerX = pos.x;
-        lastPointerY = pos.y;
-        lastTime = now;
+        const p1 = prevPointer;
+        const p2 = pos;
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
 
-        if (draggedItem) {
-          draggedItem.x = pos.x - dragOffsetX;
-          draggedItem.y = pos.y - dragOffsetY;
-        } else {
-          // Hover effect cursor
-          let hovering = false;
-          for (let i = 0; i < veggies.length; i++) {
+        if (dist > 3) {
+          for (let i = veggies.length - 1; i >= 0; i--) {
             const v = veggies[i];
-            const radius = v.size / 2;
-            const dx = pos.x - v.x;
-            const dy = pos.y - v.y;
-            if (dx * dx + dy * dy <= radius * radius) {
-              hovering = true;
-              break;
+            if (lineIntersectsCircle(p1, p2, { x: v.x, y: v.y }, v.size * 0.52)) {
+              sliceFruit(v, p1, p2);
             }
           }
-          canvas.style.cursor = hovering ? 'grab' : 'default';
         }
+
+        prevPointer = { x: pos.x, y: pos.y };
       }
 
-      function onUp() {
-        if (draggedItem) {
-          draggedItem.isDragging = false;
-          // Apply throw velocity with capped maximums
-          draggedItem.vx = Math.max(-24, Math.min(24, pointerVelocityX));
-          draggedItem.vy = Math.max(-24, Math.min(24, pointerVelocityY));
-          draggedItem.vRot = (Math.random() - 0.5) * 0.15;
-          draggedItem = null;
-          canvas.style.cursor = 'default';
-        }
+      function onPointerUp() {
+        isLeftClickHeld = false;
       }
 
-      window.addEventListener('mousedown', onDown);
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
+      window.addEventListener('mousedown', onMouseDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
 
-      window.addEventListener('touchstart', onDown, { passive: true });
-      window.addEventListener('touchmove', onMove, { passive: true });
-      window.addEventListener('touchend', onUp);
+      window.addEventListener('touchstart', onTouchStart, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
 
-      // Physics Render Loop
+      // Main Physics & Render Loop
       function animate() {
         ctx.clearRect(0, 0, w, h);
+        const now = performance.now();
 
-        veggies.forEach(v => {
-          if (!v.isDragging) {
-            // Apply air resistance / friction so thrown objects smoothly settle back into floating
-            v.vx *= 0.965;
-            v.vy *= 0.965;
+        // 1. Draw & Update Sliced Halves
+        for (let i = slicedHalves.length - 1; i >= 0; i--) {
+          const half = slicedHalves[i];
+          half.x += half.vx;
+          half.y += half.vy;
+          half.vy += half.gravity;
+          half.rotation += half.vRot;
+          half.life -= 0.014;
+          half.opacity = Math.max(0, half.life);
 
-            // Ambient gentle floating drift
-            v.floatAngle += v.floatSpeed;
-            const ambientDriftY = Math.sin(v.floatAngle) * 0.45;
-            const ambientDriftX = Math.cos(v.floatAngle * 0.8) * 0.3;
-
-            v.x += v.vx + ambientDriftX + v.baseVx;
-            v.y += v.vy + ambientDriftY + v.baseVy;
-            v.rotation += v.vRot;
-
-            // Bounce smoothly off viewport boundaries
-            const radius = v.size / 2;
-            if (v.x < radius) {
-              v.x = radius;
-              v.vx = -v.vx * 0.75;
-            } else if (v.x > w - radius) {
-              v.x = w - radius;
-              v.vx = -v.vx * 0.75;
-            }
-
-            if (v.y < radius) {
-              v.y = radius;
-              v.vy = -v.vy * 0.75;
-            } else if (v.y > h - radius) {
-              v.y = h - radius;
-              v.vy = -v.vy * 0.75;
-            }
+          if (half.life <= 0) {
+            slicedHalves.splice(i, 1);
+            continue;
           }
 
-          // Draw the vegetable with soft shadow and rotation
+          ctx.save();
+          ctx.translate(half.x, half.y);
+          ctx.rotate(half.rotation);
+          ctx.globalAlpha = half.opacity;
+
+          ctx.beginPath();
+          if (half.side === -1) {
+            ctx.rect(-half.size, -half.size, half.size, half.size * 2);
+          } else {
+            ctx.rect(0, -half.size, half.size, half.size * 2);
+          }
+          ctx.clip();
+
+          const img = loadedImages[half.type];
+          if (img && img.complete) {
+            ctx.drawImage(img, -half.size / 2, -half.size / 2, half.size, half.size);
+          }
+          ctx.restore();
+        }
+
+        // 2. Draw & Update Juice Splash Particles
+        for (let i = juiceParticles.length - 1; i >= 0; i--) {
+          const p = juiceParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            juiceParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.5, p.radius * p.alpha), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 3. Draw & Update Floating Produce (Whole)
+        veggies.forEach(v => {
+          v.vx *= 0.965;
+          v.vy *= 0.965;
+
+          v.floatAngle += v.floatSpeed;
+          const ambientDriftY = Math.sin(v.floatAngle) * 0.45;
+          const ambientDriftX = Math.cos(v.floatAngle * 0.8) * 0.3;
+
+          v.x += v.vx + ambientDriftX + v.baseVx;
+          v.y += v.vy + ambientDriftY + v.baseVy;
+          v.rotation += v.vRot;
+
+          // Bounce off viewport edges
+          const radius = v.size / 2;
+          if (v.x < radius) {
+            v.x = radius;
+            v.vx = -v.vx * 0.75;
+          } else if (v.x > w - radius) {
+            v.x = w - radius;
+            v.vx = -v.vx * 0.75;
+          }
+
+          if (v.y < radius) {
+            v.y = radius;
+            v.vy = -v.vy * 0.75;
+          } else if (v.y > h - radius) {
+            v.y = h - radius;
+            v.vy = -v.vy * 0.75;
+          }
+
           ctx.save();
           ctx.translate(v.x, v.y);
           ctx.rotate(v.rotation);
           ctx.globalAlpha = v.opacity;
 
-          // Soft ambient drop-shadow underneath the fruit/veggie
-          ctx.shadowColor = 'rgba(20, 83, 45, 0.18)';
-          ctx.shadowBlur = v.isDragging ? 22 : 12;
-          ctx.shadowOffsetY = v.isDragging ? 16 : 8;
+          ctx.shadowColor = 'rgba(20, 83, 45, 0.16)';
+          ctx.shadowBlur = 12;
+          ctx.shadowOffsetY = 8;
 
           const img = loadedImages[v.type];
           if (img && img.complete) {
-            const drawSize = v.isDragging ? v.size * 1.15 : v.size;
-            ctx.drawImage(img, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+            ctx.drawImage(img, -v.size / 2, -v.size / 2, v.size, v.size);
           }
-
           ctx.restore();
         });
+
+        // 4. Draw Fruit Ninja Blade Slash Trail (Fades within 220ms)
+        slashTrail = slashTrail.filter(pt => now - pt.time < 220);
+
+        if (slashTrail.length > 1) {
+          ctx.save();
+          for (let i = 1; i < slashTrail.length; i++) {
+            const p1 = slashTrail[i - 1];
+            const p2 = slashTrail[i];
+            const age = now - p2.time;
+            const progress = 1 - (age / 220);
+
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(59, 170, 92, ${progress * 0.75})`;
+            ctx.lineWidth = progress * 9;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowColor = '#3baa5c';
+            ctx.shadowBlur = 16;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${progress * 0.95})`;
+            ctx.lineWidth = progress * 3;
+            ctx.shadowBlur = 0;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
 
         requestAnimationFrame(animate);
       }
