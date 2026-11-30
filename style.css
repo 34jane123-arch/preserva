@@ -1,0 +1,181 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #f5f8f3;
+  color: #1a2e22;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==================== INTERACTIVE FRUIT NINJA SLICE CANVAS ==================== */
+#floating-veggie-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.agri-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(59, 170, 92, 0.08) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(20, 83, 45, 0.07) 0%,
+      transparent 50%
+    ),
+    linear-gradient(to right, rgba(20, 83, 45, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 83, 45, 0.02) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Content wrapper to allow click-through to background canvas where empty */
+.content-wrapper {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Re-enable pointer events for interactive UI elements */
+.interactive-element,
+header,
+a,
+button,
+input,
+select,
+textarea,
+iframe,
+video,
+.video-card-container,
+.prototype-card,
+#hero-carousel-container,
+#threejs-phone-container {
+  pointer-events: auto !important;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.clean-phone-img {
+  mix-blend-mode: multiply;
+  filter: contrast(102%) brightness(99%);
+  object-position: center top;
+}
+
+#threejs-phone-container {
+  cursor: grab;
+}
+#threejs-phone-container:active {
+  cursor: grabbing;
+}
+
+/* Glowing navigation pills */
+.nav-glow-item {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 9999px;
+  padding: 6px 14px;
+}
+.nav-glow-item:hover {
+  color: #14532d;
+  background: rgba(59, 170, 92, 0.12);
+  box-shadow: 0 0 16px rgba(59, 170, 92, 0.25);
+  transform: translateY(-1px);
+}
+.nav-glow-item.active-glow {
+  color: #14532d;
+  font-weight: 700;
+  background: rgba(59, 170, 92, 0.18);
+  box-shadow:
+    0 0 18px rgba(59, 170, 92, 0.35),
+    inset 0 0 0 1px rgba(36, 110, 58, 0.3);
+}
+.nav-glow-item.active-glow::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 20%;
+  right: 20%;
+  height: 2.5px;
+  background: #2c8b47;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px #3baa5c;
+}
+
+/* Glowing Textfields & Inputs */
+.glowing-field {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+}
+.glowing-field:hover {
+  border-color: #98dfab;
+  box-shadow: 0 0 12px rgba(59, 170, 92, 0.15);
+}
+.glowing-field:focus {
+  outline: none;
+  border-color: #2c8b47;
+  background: #fdfefe;
+  box-shadow:
+    0 0 0 4px rgba(59, 170, 92, 0.2),
+    0 10px 24px -6px rgba(20, 83, 45, 0.18);
+  transform: translateY(-1px);
+}
+
+.field-wrapper:focus-within label {
+  color: #14532d;
+  text-shadow: 0 0 8px rgba(59, 170, 92, 0.2);
+}
+
+/* Carousel Slides */
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.carousel-slide.active-slide {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.carousel-dot {
+  transition: all 0.3s ease;
+}
+.carousel-dot.active-dot {
+  width: 28px;
+  background-color: #14532d;
+}
